@@ -184,6 +184,7 @@ import * as user_status_ui from "./user_status_ui.ts";
 import * as user_topic_popover from "./user_topic_popover.ts";
 import * as user_topics from "./user_topics.ts";
 import * as util from "./util.ts";
+import * as voice_nav from "./voice_nav.ts";
 import * as watchdog from "./watchdog.ts";
 import * as widgets from "./widgets.ts";
 
@@ -822,6 +823,7 @@ export async function initialize_everything(state_data) {
     fenced_code.initialize(pygments_data);
     message_edit_history.initialize();
     hotkey.initialize();
+    voice_nav.initialize();
     desktop_integration.initialize();
 
     group_permission_settings.initialize();

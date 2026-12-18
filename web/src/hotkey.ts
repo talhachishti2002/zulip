@@ -75,6 +75,7 @@ import {user_settings} from "./user_settings.ts";
 import * as user_status_ui from "./user_status_ui.ts";
 import * as user_topics_ui from "./user_topics_ui.ts";
 import * as util from "./util.ts";
+import * as voice_nav from "./voice_nav.ts";
 
 function do_narrow_action(
     action: (
@@ -141,6 +142,7 @@ type Hotkey = {
 // overlays are open (e.g. settings, streams, etc.).
 const KEYDOWN_MAPPINGS: Record<string, Hotkey | Hotkey[]> = {
     "Alt+P": {name: "toggle_compose_preview", message_view_only: true},
+    "Alt+V": {name: "toggle_voice_navigation", message_view_only: false},
     "Ctrl+[": {name: "escape", message_view_only: false},
     "Cmd+Enter": {name: "action_with_enter", message_view_only: true},
     "Cmd+C": {name: "copy_with_c", message_view_only: false},
@@ -1199,6 +1201,9 @@ function process_hotkey(e: JQuery.KeyDownEvent, hotkey: Hotkey): boolean {
             return true;
         case "gear_menu":
             gear_menu.toggle();
+            return true;
+        case "toggle_voice_navigation":
+            voice_nav.toggle_voice_navigation();
             return true;
         case "set_status":
             if (page_params.is_spectator) {
